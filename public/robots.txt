@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+
+# Host & Sitemap pointer
+Host: ankitmewada.helpnexus.in
+Sitemap: https://ankitmewada.helpnexus.in/sitemap.xml
