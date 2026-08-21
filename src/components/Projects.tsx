@@ -10,7 +10,7 @@ const projectCategories = [
 
 const projectsData = [
   {
-    title: 'RENO FMS – Fleet Management System',
+    title: 'Fleet Management System',
     category: 'production',
     icon: <FiServer className="w-8 h-8 text-cyan-400" />,
     tech: ['Node.js', 'Express.js', 'MongoDB', 'Docker', 'AWS', 'Samsara', 'Geotab', 'JWT'],

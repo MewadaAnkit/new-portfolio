@@ -68,7 +68,7 @@ export default function About() {
             <p>
               Hey there! I am a passionate <strong className="text-white">Full Stack / Backend Developer</strong>{' '}
               with a knack for architecting and optimizing data-heavy applications. Currently, I work at{' '}
-              <strong className="text-cyan-400">IG Techso</strong> building high-performance modules for fleet monitoring dashboards (RENO FMS), handling data ingestion from major telematics platforms like Samsara and Geotab.
+              <strong className="text-cyan-400">IG Techso</strong> building high-performance modules for fleet monitoring dashboards, handling data ingestion from major telematics platforms like Samsara and Geotab.
             </p>
             <p>
               I thrive on challenges where performance, real-time data handling, and scale meet. From saving

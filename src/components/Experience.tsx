@@ -8,7 +8,7 @@ const experiences = [
     location: 'Indore, India',
     period: 'Aug 2025 – Present',
     description: [
-      'Working as a Backend Developer on RENO FMS (Fleet Management System) for real-time fleet and vehicle tracking.',
+      'Working as a Backend Developer on Fleet Management System for real-time fleet and vehicle tracking.',
       'Designed and developed scalable RESTful APIs using Node.js and Express.',
       'Integrated third-party telematics platforms Samsara, Geotab, and Protab for real-time GPS and vehicle tracking data processing.',
       'Worked on microservices-based architecture, managing high-volume tracking data with optimized MongoDB queries.',

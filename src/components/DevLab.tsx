@@ -58,7 +58,7 @@ export default function DevLab() {
     const data = {
       event_type: 'vehicle_ping',
       telematics_source: 'Samsara-IoT-v2',
-      vehicle_id: 'RENO-FMS-014',
+      vehicle_id: 'FLEET-014',
       ignition_state: currentIgnition ? 'ON' : 'OFF',
       gps: {
         latitude: parseFloat(currentCoords.lat.toFixed(6)),
@@ -111,7 +111,7 @@ export default function DevLab() {
     
     // Simulate API delay
     setTimeout(() => {
-      addLog('db', `MongoDB query complete: Updated status for RENO-FMS-014 in telemetry_hourly. Time: 1.2ms`);
+      addLog('db', `MongoDB query complete: Updated status for FLEET-014 in telemetry_hourly. Time: 1.2ms`);
       updatePayload(newSpeed, ignition, coords);
     }, 300);
   };
@@ -138,7 +138,7 @@ export default function DevLab() {
 
     addLog('info', `Ignition state changed to: ${nextState ? 'ON' : 'OFF'}`);
     setTimeout(() => {
-      addLog('db', `MongoDB schema update: Logged vehicle status 'RENO-FMS-014' as ${nextState ? 'Active' : 'Standby'}`);
+      addLog('db', `MongoDB schema update: Logged vehicle status 'FLEET-014' as ${nextState ? 'Active' : 'Standby'}`);
       updatePayload(nextSpeed, nextState, coords);
     }, 250);
   };
@@ -264,7 +264,7 @@ export default function DevLab() {
       if (textLower.includes('skill') || textLower.includes('stack') || textLower.includes('technolog')) {
         botResponse = "Ankit's toolbox is highly modern! His core stack includes JavaScript, TypeScript, Node.js (Express), React, MongoDB, PostgreSQL, and MySQL. He is also proficient in DevOps tools like AWS and Docker, and has built highly scalable real-time systems.";
       } else if (textLower.includes('project') || textLower.includes('portfolio') || textLower.includes('work')) {
-        botResponse = "Ankit has worked on several impressive projects: \n1. **HelpNexus** (AI Support Chatbot SaaS - Live at helpnexus.in)\n2. **RENO FMS** (Fleet Management System with Samsara/Geotab APIs)\n3. **CBSE Result Management System** (Complete school report card suite)\n4. **University ERP Portal** (Integrated student management & Paytm API)\n5. **Hospital Management System** (Role-based secure administration)\n6. **Claims Nidan** (Medical insurance escalation platform)";
+        botResponse = "Ankit has worked on several impressive projects: \n1. **HelpNexus** (AI Support Chatbot SaaS - Live at helpnexus.in)\n2. **Fleet Management System** (Real-time tracking with Samsara/Geotab APIs)\n3. **CBSE Result Management System** (Complete school report card suite)\n4. **University ERP Portal** (Integrated student management & Paytm API)\n5. **Hospital Management System** (Role-based secure administration)\n6. **Claims Nidan** (Medical insurance escalation platform)";
       } else if (textLower.includes('experience') || textLower.includes('job') || textLower.includes('resume') || textLower.includes('career')) {
         botResponse = "Ankit Mewada is currently a Backend Developer at Infinity Genesis Technology (IG Techso) working on high-volume telematics stream APIs. Prior to this, he was a Full Stack Developer at Sri Satya Sai University, leading the core ERP development.";
       } else if (textLower.includes('contact') || textLower.includes('email') || textLower.includes('hire') || textLower.includes('phone')) {
@@ -368,7 +368,7 @@ export default function DevLab() {
                   <div>
                     <h3 className="text-xl font-bold text-white mb-2">Simulate Vehicle IoT</h3>
                     <p className="text-xs text-slate-400 mb-6">
-                      RENO FMS ingests vehicle speeds and GPS locations in real-time. Trigger mock telemetry below.
+                      Fleet Management System ingests vehicle speeds and GPS locations in real-time. Trigger mock telemetry below.
                     </p>
 
                     {/* Dashboard Readout Display */}
@@ -439,7 +439,7 @@ export default function DevLab() {
                     </div>
                     <span className="text-xs font-mono font-bold text-slate-500 uppercase tracking-widest flex items-center gap-1.5">
                       <SiMongodb className="text-emerald-400 animate-pulse" />
-                      RENO Telematics API Logs
+                      Fleet Telematics API Logs
                     </span>
                   </div>
 
