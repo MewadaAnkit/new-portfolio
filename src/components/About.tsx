@@ -76,8 +76,12 @@ export default function About() {
               <strong className="text-purple-400">1 Million monthly requests</strong>, I believe in writing robust code and leaving systems better than I found them.
             </p>
             <p>
-              Beyond standard web applications, I have hands-on experience containerizing backends with{' '}
-              <strong className="text-white">Docker</strong>, orchestrating microservices, and deploying scalable architectures on{' '}
+              Beyond enterprise backends, I build complete end-to-end products — from live SaaS & ERP platforms like{' '}
+              <strong className="text-cyan-400">StudioPage</strong> and{' '}
+              <strong className="text-emerald-400">SimpleSchool ERP</strong>, to cross-platform mobile apps with{' '}
+              <strong className="text-white">React Native</strong> (SSY Wellness App) and custom-designed web experiences like{' '}
+              <strong className="text-amber-400">SSY — Science of Silence Yoga</strong>. I am also experienced in containerizing backends with{' '}
+              <strong className="text-white">Docker</strong> and deploying scalable architectures on{' '}
               <strong className="text-emerald-400">AWS (EC2, S3)</strong>.
             </p>
           </motion.div>

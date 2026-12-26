@@ -3,18 +3,18 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { 
   SiJavascript, SiTypescript, SiPython,
   SiNodedotjs, SiExpress, SiSocketdotio,
-  SiReact, SiRedux, SiMui, SiHtml5,
+  SiReact, SiRedux, SiMui, SiHtml5, SiTailwindcss,
   SiMongodb, SiMysql, SiPostgresql,
   SiDocker, SiGithub
 } from 'react-icons/si';
 import { FaJava, FaAws } from 'react-icons/fa';
-import { FiCpu } from 'react-icons/fi';
+import { FiCpu, FiSmartphone, FiLayout } from 'react-icons/fi';
 
 const skillCategories = [
   { id: 'all', name: 'All Skills' },
   { id: 'languages', name: 'Languages' },
   { id: 'backend', name: 'Backend' },
-  { id: 'frontend', name: 'Frontend' },
+  { id: 'frontend', name: 'Frontend & Mobile' },
   { id: 'database', name: 'Databases' },
   { id: 'devops', name: 'DevOps & Tools' },
 ];
@@ -32,8 +32,11 @@ const skillsData = [
   { name: 'REST APIs', category: 'backend', icon: <FiCpu className="text-cyan-400" />, level: 95 },
   { name: 'WebSockets', category: 'backend', icon: <SiSocketdotio className="text-purple-400" />, level: 78 },
 
-  // Frontend
+  // Frontend & Mobile
   { name: 'React.js', category: 'frontend', icon: <SiReact className="text-cyan-300" />, level: 88 },
+  { name: 'React Native', category: 'frontend', icon: <FiSmartphone className="text-teal-400" />, level: 84 },
+  { name: 'Tailwind CSS', category: 'frontend', icon: <SiTailwindcss className="text-sky-400" />, level: 88 },
+  { name: 'UI/UX Web Design', category: 'frontend', icon: <FiLayout className="text-amber-400" />, level: 82 },
   { name: 'Redux', category: 'frontend', icon: <SiRedux className="text-purple-500" />, level: 80 },
   { name: 'Material UI', category: 'frontend', icon: <SiMui className="text-blue-450" />, level: 82 },
   { name: 'HTML5/CSS3', category: 'frontend', icon: <SiHtml5 className="text-orange-500" />, level: 90 },

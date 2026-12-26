@@ -21,7 +21,7 @@ export default function Hero() {
             transition={{ duration: 0.6 }}
           >
             <span className="px-4 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider text-cyan-400 bg-cyan-950/40 border border-cyan-800/40">
-              Welcome to my portfolio
+              Open to Full-Time & Freelance Work
             </span>
           </motion.div>
 
@@ -49,9 +49,11 @@ export default function Hero() {
                 sequence={[
                   'Full Stack Developer',
                   1500,
-                  'MERN Developer',
+                  'React Native Developer',
                   1500,
-                  'Backend Specialist',
+                  'MERN & Backend Specialist',
+                  1500,
+                  'UI/UX & Web Designer',
                   1500,
                   'Docker & AWS Engineer',
                   1500,
@@ -69,8 +71,8 @@ export default function Hero() {
             transition={{ duration: 0.6, delay: 0.45 }}
             className="text-slate-400 max-w-xl text-base sm:text-lg leading-relaxed mx-auto md:mx-0"
           >
-            Specializing in high-traffic APIs, database scalability, and cloud microservices. 
-            Currently designing robust systems at IG Techso to manage real-time IoT vehicle telematics data.
+            Building live SaaS products, cloud ERP systems, React Native mobile apps, and custom-designed websites.
+            Currently engineering real-time IoT vehicle telematics APIs at IG Techso.
           </motion.p>
 
           <motion.div
@@ -136,7 +138,7 @@ export default function Hero() {
                 <p className="pl-4">name: <span className="text-emerald-400">"Ankit Mewada"</span>,</p>
                 <p className="pl-4">role: <span className="text-emerald-400">"Full Stack"</span>,</p>
                 <p className="pl-4">experience: <span className="text-yellow-500">"2+ Years"</span>,</p>
-                <p className="pl-4">tech: [<span className="text-cyan-300">"MERN", "AWS", "Docker"</span>]</p>
+                <p className="pl-4">tech: [<span className="text-cyan-300">"MERN", "React Native", "AWS"</span>]</p>
                 <p className="text-purple-400">&#125;;</p>
               </div>
 
