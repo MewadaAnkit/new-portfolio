@@ -5,6 +5,7 @@ import Skills from './components/Skills';
 import DevLab from './components/DevLab';
 import Experience from './components/Experience';
 import Projects from './components/Projects';
+import Services from './components/Services';
 import Contact from './components/Contact';
 import ParticlesBg from './components/ParticlesBg';
 import CustomCursor from './components/CustomCursor';
@@ -25,6 +26,7 @@ export default function App() {
         <About />
         <Experience />
         <Projects />
+        <Services />
         <Skills />
         <DevLab />
         <Contact />

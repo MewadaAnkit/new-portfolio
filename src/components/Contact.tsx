@@ -1,14 +1,17 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { FiMail, FiPhone, FiMapPin, FiGithub, FiLinkedin, FiSend, FiCopy, FiCheck } from 'react-icons/fi';
+import { FiMail, FiPhone, FiMapPin, FiGithub, FiLinkedin, FiSend, FiCopy, FiCheck, FiMessageCircle, FiAlertCircle } from 'react-icons/fi';
 
 export default function Contact() {
   const [copied, setCopied] = useState(false);
-  const [formState, setFormState] = useState({ name: '', email: '', message: '' });
+  const [formState, setFormState] = useState({ name: '', email: '', subject: '', message: '' });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [errorMsg, setErrorMsg] = useState('');
 
   const emailAddress = 'ankitmewada1402@gmail.com';
+  const whatsappUrl =
+    'https://wa.me/916263382707?text=Hi%20Ankit%2C%20I%20saw%20your%20portfolio%20and%20would%20like%20to%20discuss%20a%20project%20or%20opportunity.';
 
   const copyEmail = () => {
     navigator.clipboard.writeText(emailAddress);
@@ -21,17 +24,44 @@ export default function Contact() {
     setFormState(prev => ({ ...prev, [name]: value }));
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
-    
-    // Simulate API request
-    setTimeout(() => {
-      setIsSubmitting(false);
+    setErrorMsg('');
+
+    try {
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          name: formState.name,
+          email: formState.email,
+          subject: formState.subject,
+          message: formState.message,
+        }),
+      });
+
+      const data = await response.json().catch(() => ({}));
+
+      if (!response.ok) {
+        throw new Error(data?.error || 'Submission failed');
+      }
+
       setSubmitted(true);
-      setFormState({ name: '', email: '', message: '' });
-      setTimeout(() => setSubmitted(false), 5000);
-    }, 1500);
+      setFormState({ name: '', email: '', subject: '', message: '' });
+      setTimeout(() => setSubmitted(false), 6000);
+    } catch (err) {
+      const message = err instanceof Error ? err.message : '';
+      setErrorMsg(
+        message && message !== 'Submission failed'
+          ? message
+          : 'Could not send automatically right now. Please email me directly at ankitmewada1402@gmail.com or message on WhatsApp.'
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -101,6 +131,22 @@ export default function Contact() {
                 <div>
                   <span className="block text-xs font-bold uppercase tracking-wider text-slate-500">Call Me</span>
                   <span className="block text-sm sm:text-base font-semibold text-slate-300">+91 6263382707</span>
+                </div>
+              </a>
+
+              {/* WhatsApp Quick Chat */}
+              <a
+                href={whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-4 p-4 rounded-xl bg-emerald-950/30 border border-emerald-500/30 hover:border-emerald-400/60 hover:bg-emerald-950/50 cursor-pointer transition-all group"
+              >
+                <div className="p-3 bg-emerald-500/15 rounded-xl border border-emerald-500/30 text-emerald-400">
+                  <FiMessageCircle className="w-5 h-5" />
+                </div>
+                <div>
+                  <span className="block text-xs font-bold uppercase tracking-wider text-emerald-400">Quick Freelance Chat</span>
+                  <span className="block text-sm sm:text-base font-semibold text-white">Message on WhatsApp →</span>
                 </div>
               </a>
 
@@ -187,6 +233,21 @@ export default function Contact() {
                 </div>
 
                 <div className="space-y-2">
+                  <label htmlFor="subject" className="text-xs font-bold uppercase tracking-wider text-slate-400">
+                    Project / Inquiry Type
+                  </label>
+                  <input
+                    type="text"
+                    id="subject"
+                    name="subject"
+                    value={formState.subject}
+                    onChange={handleInputChange}
+                    placeholder="e.g. Freelance Website, React Native App, Full-Time Role"
+                    className="w-full px-4 py-3 bg-slate-950/80 border border-slate-850 rounded-xl text-white placeholder-slate-600 focus:outline-none focus:border-cyan-500/60 focus:ring-1 focus:ring-cyan-500/30 transition-all font-medium"
+                  />
+                </div>
+
+                <div className="space-y-2">
                   <label htmlFor="message" className="text-xs font-bold uppercase tracking-wider text-slate-400">
                     Message
                   </label>
@@ -202,10 +263,17 @@ export default function Contact() {
                   />
                 </div>
 
+                {errorMsg && (
+                  <div className="flex items-start gap-2 p-3 rounded-xl bg-rose-950/40 border border-rose-500/30 text-xs text-rose-300">
+                    <FiAlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
+                    <span>{errorMsg}</span>
+                  </div>
+                )}
+
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="w-full py-4 bg-gradient-to-r from-cyan-500 to-purple-600 hover:from-cyan-400 hover:to-purple-500 text-slate-950 font-bold rounded-xl flex items-center justify-center gap-2 transition-all duration-300 shadow-[0_0_15px_rgba(6,182,212,0.1)] hover:shadow-[0_0_20px_rgba(6,182,212,0.3)] disabled:opacity-50"
+                  className="w-full py-4 bg-gradient-to-r from-cyan-500 to-purple-600 hover:from-cyan-400 hover:to-purple-500 text-slate-950 font-bold rounded-xl flex items-center justify-center gap-2 transition-all duration-300 shadow-[0_0_15px_rgba(6,182,212,0.1)] hover:shadow-[0_0_20px_rgba(6,182,212,0.3)] disabled:opacity-50 cursor-pointer"
                 >
                   {isSubmitting ? (
                     <span className="w-5 h-5 border-2 border-slate-950 border-t-transparent rounded-full animate-spin" />

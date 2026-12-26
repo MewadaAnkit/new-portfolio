@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion';
 import { TypeAnimation } from 'react-type-animation';
-import { FiArrowRight, FiLayers } from 'react-icons/fi';
+import { FiArrowRight, FiLayers, FiDownload } from 'react-icons/fi';
 
 export default function Hero() {
   return (
@@ -89,8 +89,16 @@ export default function Hero() {
               <FiArrowRight className="w-5 h-5" />
             </a>
             <a
+              href="/Ankit_Mewada_Resume.pdf"
+              download="Ankit_Mewada_Resume.pdf"
+              className="w-full sm:w-auto px-7 py-4 bg-slate-900/60 hover:bg-slate-800/80 border border-slate-800 hover:border-purple-500/50 text-slate-100 font-bold rounded-xl flex items-center justify-center gap-2 transition-all duration-300 transform hover:-translate-y-1 active:translate-y-0"
+            >
+              <FiDownload className="w-5 h-5 text-purple-400" />
+              <span>Resume</span>
+            </a>
+            <a
               href="#contact"
-              className="w-full sm:w-auto px-8 py-4 bg-slate-900/60 hover:bg-slate-800/80 border border-slate-800 hover:border-cyan-500/50 text-slate-100 font-bold rounded-xl flex items-center justify-center gap-2 transition-all duration-300 transform hover:-translate-y-1 active:translate-y-0"
+              className="w-full sm:w-auto px-7 py-4 bg-slate-900/60 hover:bg-slate-800/80 border border-slate-800 hover:border-cyan-500/50 text-slate-100 font-bold rounded-xl flex items-center justify-center gap-2 transition-all duration-300 transform hover:-translate-y-1 active:translate-y-0"
             >
               <span>Get in Touch</span>
               <FiLayers className="w-5 h-5 text-cyan-400" />

@@ -1,14 +1,14 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { FiMenu, FiX, FiGithub, FiLinkedin, FiMail } from 'react-icons/fi';
+import { FiMenu, FiX, FiGithub, FiLinkedin, FiMail, FiDownload } from 'react-icons/fi';
 
 const navLinks = [
   { name: 'Home', href: '#home' },
   { name: 'About', href: '#about' },
-  { name: 'Experience', href: '#experience' },
   { name: 'Projects', href: '#projects' },
+  { name: 'Services', href: '#services' },
+  { name: 'Experience', href: '#experience' },
   { name: 'Skills', href: '#skills' },
-  { name: 'Dev Lab', href: '#devlab' },
   { name: 'Contact', href: '#contact' },
 ];
 
@@ -22,7 +22,7 @@ export default function Navbar() {
       setScrolled(window.scrollY > 20);
 
       // Simple active link detector
-      const sections = ['home', 'about', 'experience', 'projects', 'skills', 'devlab', 'contact'];
+      const sections = ['home', 'about', 'experience', 'projects', 'services', 'skills', 'devlab', 'contact'];
       const scrollPos = window.scrollY + 120;
 
       for (const section of sections) {
@@ -102,6 +102,15 @@ export default function Navbar() {
               className="text-slate-400 hover:text-purple-400 transition-colors p-2 rounded-full hover:bg-slate-900 border border-transparent hover:border-slate-800"
             >
               <FiLinkedin className="w-4 h-4" />
+            </a>
+            <a
+              href="/Ankit_Mewada_Resume.pdf"
+              download="Ankit_Mewada_Resume.pdf"
+              className="px-3.5 py-2 text-xs font-semibold uppercase tracking-wider text-slate-200 border border-slate-700 hover:border-cyan-500/60 hover:text-cyan-400 rounded-full transition-all duration-300 inline-flex items-center gap-1.5"
+              title="Download Resume"
+            >
+              <FiDownload className="w-3.5 h-3.5" />
+              <span>Resume</span>
             </a>
             <a
               href="#contact"
@@ -186,6 +195,15 @@ export default function Navbar() {
                   <FiMail className="w-6 h-6" />
                 </a>
               </div>
+              <a
+                href="/Ankit_Mewada_Resume.pdf"
+                download="Ankit_Mewada_Resume.pdf"
+                onClick={() => setIsOpen(false)}
+                className="flex items-center justify-center gap-2 w-full py-3 bg-slate-900 border border-slate-700 rounded-lg text-slate-100 font-bold text-sm"
+              >
+                <FiDownload className="w-4 h-4 text-cyan-400" />
+                <span>Download Resume</span>
+              </a>
               <a
                 href="#contact"
                 onClick={() => setIsOpen(false)}
