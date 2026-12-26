@@ -1,186 +1,114 @@
-import { motion } from 'framer-motion';
-import {
-  FiGlobe,
-  FiSmartphone,
-  FiLayout,
-  FiServer,
-  FiArrowRight,
-  FiCompass,
-  FiPenTool,
-  FiCode,
-  FiSend,
-} from 'react-icons/fi';
+import { FiGlobe, FiSmartphone, FiLayout, FiServer, FiArrowUpRight } from 'react-icons/fi';
 
 const services = [
   {
-    icon: <FiGlobe className="w-7 h-7 text-cyan-400" />,
-    title: 'Full-Stack SaaS & ERP Systems',
+    index: '01',
+    icon: <FiGlobe className="w-5 h-5" />,
+    title: 'Full-Stack SaaS & ERP Development',
     description:
-      'End-to-end web platforms built for scale — billing, role-based dashboards, UPI/payment integrations, WhatsApp alerts, and automated workflows.',
-    examples: ['StudioPage', 'SimpleSchool ERP', 'HelpNexus'],
-    borderHover: 'hover:border-cyan-500/40',
-    tagColor: 'text-cyan-400 bg-cyan-950/40 border-cyan-900/40',
+      'Production-ready web platforms with multi-tenant architecture, role-based dashboards, payment gateways (Stripe, Paytm, UPI QR), WhatsApp alerts, and automated workflows.',
+    examples: ['StudioPage', 'HelpNexus', 'SimpleSchool ERP'],
   },
   {
-    icon: <FiSmartphone className="w-7 h-7 text-teal-400" />,
+    index: '02',
+    icon: <FiSmartphone className="w-5 h-5" />,
     title: 'React Native Mobile Apps',
     description:
-      'Cross-platform Android & iOS applications with smooth navigation, clean mobile UI/UX, REST API integrations, and production-ready performance.',
+      'Cross-platform Android and iOS applications engineered with clean reusable components, smooth navigation, responsive layouts, and reliable REST API integrations.',
     examples: ['SSY Wellness App'],
-    borderHover: 'hover:border-teal-500/40',
-    tagColor: 'text-teal-400 bg-teal-950/40 border-teal-900/40',
   },
   {
-    icon: <FiLayout className="w-7 h-7 text-amber-400" />,
-    title: 'Custom UI/UX & Website Design',
+    index: '03',
+    icon: <FiLayout className="w-5 h-5" />,
+    title: 'UI/UX & Website Design',
     description:
-      'Modern, responsive landing pages and brand websites crafted to convert visitors into clients — fast-loading, SEO-ready, and visually memorable.',
+      'Clean, fast-loading business websites and landing pages designed for clarity, mobile responsiveness, SEO, and higher conversion for your brand or startup.',
     examples: ['SSY Website', 'StudioPage'],
-    borderHover: 'hover:border-amber-500/40',
-    tagColor: 'text-amber-400 bg-amber-950/40 border-amber-900/40',
   },
   {
-    icon: <FiServer className="w-7 h-7 text-purple-400" />,
+    index: '04',
+    icon: <FiServer className="w-5 h-5" />,
     title: 'Backend APIs, Docker & AWS',
     description:
-      'High-traffic Node.js & Express APIs, MongoDB/PostgreSQL schema design, JWT/RBAC security, real-time telemetry, containerization, and cloud deployment.',
-    examples: ['Fleet Management', 'Claims Nidan'],
-    borderHover: 'hover:border-purple-500/40',
-    tagColor: 'text-purple-400 bg-purple-950/40 border-purple-900/40',
+      'Scalable Node.js & TypeScript microservices, MongoDB/MySQL/PostgreSQL schema design, JWT/RBAC/2FA security, real-time Socket.io systems, and CI/CD deployment on AWS.',
+    examples: ['RENO FMS', 'Claims Nidan'],
   },
 ];
 
-const processSteps = [
-  {
-    step: '01',
-    icon: <FiCompass className="w-5 h-5 text-cyan-400" />,
-    title: 'Discovery',
-    desc: 'Understand your goals, users, scope, and timeline clearly.',
-  },
-  {
-    step: '02',
-    icon: <FiPenTool className="w-5 h-5 text-amber-400" />,
-    title: 'Design',
-    desc: 'Clean, mobile-first UI/UX tailored to your brand identity.',
-  },
-  {
-    step: '03',
-    icon: <FiCode className="w-5 h-5 text-purple-400" />,
-    title: 'Build',
-    desc: 'Scalable frontend, backend APIs, or React Native app development.',
-  },
-  {
-    step: '04',
-    icon: <FiSend className="w-5 h-5 text-emerald-400" />,
-    title: 'Launch',
-    desc: 'Testing, SEO, cloud deployment, and reliable post-launch support.',
-  },
+const steps = [
+  { num: '01', title: 'Discovery', desc: 'Align on goals, scope, users, and timeline.' },
+  { num: '02', title: 'Design', desc: 'Wireframes and crisp, responsive UI systems.' },
+  { num: '03', title: 'Build', desc: 'Clean full-stack, mobile, or API engineering.' },
+  { num: '04', title: 'Launch', desc: 'Testing, SEO, cloud deploy, and ongoing support.' },
 ];
 
 export default function Services() {
   return (
-    <section id="services" className="py-24 relative overflow-hidden bg-slate-950/40 border-t border-slate-900/80">
-      <div className="absolute top-1/3 left-0 w-[450px] h-[450px] bg-cyan-500/5 rounded-full blur-[120px] pointer-events-none" />
-
-      <div className="max-w-7xl mx-auto px-6 md:px-12 z-10 relative">
-        {/* Section Title */}
-        <div className="text-center mb-16 space-y-2">
-          <span className="text-xs font-bold tracking-widest text-cyan-400 uppercase">
-            Freelance & Consulting
-          </span>
-          <h2 className="text-3xl md:text-5xl font-extrabold text-white">
-            What I Can <span className="text-purple-400">Build For You</span>
-          </h2>
-          <p className="text-slate-400 text-sm md:text-base max-w-2xl mx-auto pt-2">
-            Available for freelance projects, product MVPs, and full-time engineering roles across web, mobile, and scalable backend systems.
-          </p>
-          <div className="w-20 h-[3px] bg-gradient-to-r from-cyan-400 to-purple-500 rounded-full mt-4 mx-auto" />
+    <section id="services" className="py-24 border-b border-zinc-800/80">
+      <div className="max-w-6xl mx-auto px-6">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
+          <div className="max-w-2xl">
+            <span className="text-xs font-mono uppercase tracking-widest text-zinc-500">
+              Services
+            </span>
+            <h2 className="mt-3 text-3xl md:text-4xl font-bold tracking-tight text-zinc-50">
+              How I can help your team or product.
+            </h2>
+          </div>
+          <a
+            href="#contact"
+            className="inline-flex items-center gap-1.5 text-sm font-medium text-zinc-300 hover:text-white transition-colors w-fit"
+          >
+            <span>Start a conversation</span>
+            <FiArrowUpRight className="w-4 h-4" />
+          </a>
         </div>
 
-        {/* Service Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-16">
-          {services.map((service, idx) => (
-            <motion.div
+        {/* 2x2 Architectural Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 border border-zinc-800/80 rounded-2xl overflow-hidden bg-zinc-900/20">
+          {services.map((service, i) => (
+            <div
               key={service.title}
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-80px' }}
-              transition={{ duration: 0.45, delay: idx * 0.08 }}
-              className={`p-7 rounded-2xl glass-card flex flex-col justify-between gap-6 border border-slate-800/80 transition-all duration-300 ${service.borderHover}`}
+              className={`p-8 flex flex-col justify-between gap-6 border-zinc-800/80 hover:bg-zinc-900/40 transition-colors ${
+                i < 2 ? 'border-b' : ''
+              } ${i % 2 === 0 ? 'md:border-r' : ''}`}
             >
-              <div className="space-y-4">
-                <div className="p-3.5 w-fit rounded-2xl bg-slate-900/90 border border-slate-800">
-                  {service.icon}
+              <div>
+                <div className="flex items-center justify-between mb-6">
+                  <div className="p-2.5 rounded-lg bg-zinc-900 border border-zinc-800 text-zinc-200">
+                    {service.icon}
+                  </div>
+                  <span className="text-xs font-mono text-zinc-600">{service.index}</span>
                 </div>
-                <h3 className="text-xl font-extrabold text-white tracking-wide">
-                  {service.title}
-                </h3>
-                <p className="text-sm text-slate-400 leading-relaxed">
+                <h3 className="text-lg font-semibold text-zinc-100">{service.title}</h3>
+                <p className="mt-2.5 text-sm text-zinc-400 leading-relaxed">
                   {service.description}
                 </p>
               </div>
 
-              <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-slate-900">
-                <div className="flex flex-wrap gap-2">
-                  {service.examples.map((ex) => (
-                    <span
-                      key={ex}
-                      className={`px-2.5 py-1 text-[11px] font-semibold rounded-md border ${service.tagColor}`}
-                    >
-                      {ex}
-                    </span>
-                  ))}
-                </div>
-                <a
-                  href="#contact"
-                  className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-300 hover:text-cyan-400 transition-colors"
-                >
-                  <span>Start a Project</span>
-                  <FiArrowRight className="w-3.5 h-3.5" />
-                </a>
+              <div className="flex flex-wrap gap-2 pt-4 border-t border-zinc-800/60">
+                {service.examples.map((ex) => (
+                  <span
+                    key={ex}
+                    className="px-2.5 py-1 rounded-md bg-zinc-900 border border-zinc-800 text-xs text-zinc-400 font-medium"
+                  >
+                    {ex}
+                  </span>
+                ))}
               </div>
-            </motion.div>
+            </div>
           ))}
         </div>
 
-        {/* Work Process Strip */}
-        <div className="rounded-2xl glass-card p-6 md:p-8 border border-slate-800/80">
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
-            <div>
-              <span className="text-[11px] font-bold uppercase tracking-widest text-purple-400">
-                How I Work
-              </span>
-              <h3 className="text-xl font-bold text-white mt-1">
-                From Idea to Live Product
-              </h3>
+        {/* Process Strip */}
+        <div className="mt-10 grid grid-cols-2 lg:grid-cols-4 gap-6 pt-8">
+          {steps.map((step) => (
+            <div key={step.num} className="space-y-1.5">
+              <span className="text-xs font-mono text-zinc-600">{step.num}</span>
+              <h4 className="text-sm font-semibold text-zinc-200">{step.title}</h4>
+              <p className="text-xs text-zinc-500 leading-relaxed">{step.desc}</p>
             </div>
-            <a
-              href="#contact"
-              className="w-fit px-5 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-purple-600 hover:from-cyan-400 hover:to-purple-500 text-slate-950 text-xs font-bold uppercase tracking-wider transition-all"
-            >
-              Discuss Your Project
-            </a>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            {processSteps.map((item) => (
-              <div
-                key={item.step}
-                className="p-4 rounded-xl bg-slate-950/70 border border-slate-850 space-y-2"
-              >
-                <div className="flex items-center justify-between">
-                  <div className="p-2 rounded-lg bg-slate-900 border border-slate-800">
-                    {item.icon}
-                  </div>
-                  <span className="text-xs font-mono font-bold text-slate-600">
-                    {item.step}
-                  </span>
-                </div>
-                <h4 className="text-sm font-bold text-white">{item.title}</h4>
-                <p className="text-xs text-slate-400 leading-relaxed">{item.desc}</p>
-              </div>
-            ))}
-          </div>
+          ))}
         </div>
       </div>
     </section>
