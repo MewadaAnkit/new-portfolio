@@ -88,18 +88,20 @@ export default function Navbar() {
           {/* Socials / Action Button */}
           <div className="hidden md:flex items-center space-x-4">
             <a
-              href="https://github.com"
+              href="https://github.com/MewadaAnkit"
               target="_blank"
               rel="noopener noreferrer"
               className="text-slate-400 hover:text-cyan-400 transition-colors p-2 rounded-full hover:bg-slate-900 border border-transparent hover:border-slate-800"
+              aria-label="GitHub"
             >
               <FiGithub className="w-4 h-4" />
             </a>
             <a
-              href="https://linkedin.com"
+              href="https://www.linkedin.com/in/ankit-mewada47"
               target="_blank"
               rel="noopener noreferrer"
               className="text-slate-400 hover:text-purple-400 transition-colors p-2 rounded-full hover:bg-slate-900 border border-transparent hover:border-slate-800"
+              aria-label="LinkedIn"
             >
               <FiLinkedin className="w-4 h-4" />
             </a>
@@ -176,18 +178,20 @@ export default function Navbar() {
             <div className="space-y-6">
               <div className="flex space-x-4">
                 <a
-                  href="https://github.com"
+                  href="https://github.com/MewadaAnkit"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-slate-400 hover:text-white"
+                  aria-label="GitHub"
                 >
                   <FiGithub className="w-6 h-6" />
                 </a>
                 <a
-                  href="https://linkedin.com"
+                  href="https://www.linkedin.com/in/ankit-mewada47"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-slate-400 hover:text-white"
+                  aria-label="LinkedIn"
                 >
                   <FiLinkedin className="w-6 h-6" />
                 </a>

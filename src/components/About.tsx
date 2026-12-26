@@ -4,7 +4,7 @@ import { FiBriefcase, FiZap, FiCode, FiCompass } from 'react-icons/fi';
 const stats = [
   {
     icon: <FiBriefcase className="w-6 h-6 text-cyan-400" />,
-    value: '2+ Years',
+    value: '3+ Years',
     label: 'Industry Experience',
   },
   {

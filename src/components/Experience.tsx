@@ -6,13 +6,12 @@ const experiences = [
     role: 'Backend Developer',
     company: 'Infinity Genesis Technology (IG Techso)',
     location: 'Indore, India',
-    period: 'Aug 2025 – Present',
+    period: 'Aug 2025 – Oct 2026',
     description: [
-      'Working as a Backend Developer on Fleet Management System for real-time fleet and vehicle tracking.',
-      'Designed and developed scalable RESTful APIs using Node.js and Express.',
-      'Integrated third-party telematics platforms Samsara, Geotab, and Protab for real-time GPS and vehicle tracking data processing.',
-      'Worked on microservices-based architecture, managing high-volume tracking data with optimized MongoDB queries.',
-      'Containerized backend services using Docker and implemented JWT-based authentication for secure APIs.'
+      'Developed scalable REST APIs and microservices using Node.js, Express.js, and TypeScript for RENO FMS, a production fleet management platform.',
+      'Integrated 3 telematics platforms (Samsara, Geotab, Protab) for real-time GPS tracking and fleet data processing.',
+      'Designed MongoDB schemas, indexes, and aggregation pipelines for high-volume vehicle tracking data.',
+      'Implemented JWT authentication and RBAC; deployed Dockerized services on AWS EC2 and S3.'
     ],
     color: 'from-cyan-400 to-teal-400',
   },
@@ -22,9 +21,10 @@ const experiences = [
     location: 'Sehore, India',
     period: 'Oct 2023 – Jun 2025',
     description: [
-      'Led backend development for a Student ERP system, saving 40% manual effort.',
-      'Designed, developed, and deployed REST APIs on AWS, ensuring 99.9% uptime.',
-      'Integrated user authentication and management using JWT, managing security roles for students, faculty, and administrators.'
+      'Developed a full-stack university ERP (MERN + MySQL) serving 3,000+ students.',
+      'Built React.js interfaces and REST APIs for admissions, attendance, academics, and fee management workflows.',
+      'Designed MongoDB and MySQL schemas with validation and transactions for student, faculty, and admin records.',
+      'Integrated Paytm gateway handling approx. INR 40 lakh in online fee payments; performed API testing.'
     ],
     color: 'from-purple-500 to-pink-500',
   },
@@ -47,7 +47,7 @@ export default function Experience() {
       <div className="absolute top-0 right-1/4 w-[400px] h-[400px] bg-cyan-500/5 rounded-full blur-[100px] pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-6 md:px-12 z-10 relative">
-        
+
         {/* Section Title */}
         <div className="text-center mb-20 space-y-2">
           <span className="text-xs font-bold tracking-widest text-purple-400 uppercase">
@@ -71,10 +71,10 @@ export default function Experience() {
 
               return (
                 <div key={idx} className="relative flex flex-col md:flex-row justify-between items-start md:items-center">
-                  
+
                   {/* Anchor Point (Dot) */}
                   <div className="absolute left-4 md:left-1/2 w-6 h-6 rounded-full bg-slate-950 border-4 border-slate-800 -translate-x-1/2 z-10 flex items-center justify-center">
-                    <motion.div 
+                    <motion.div
                       whileInView={{ scale: [0, 1.2, 1] }}
                       viewport={{ once: true }}
                       className={`w-2.5 h-2.5 rounded-full bg-gradient-to-r ${exp.color} box-glow-cyan`}
@@ -98,7 +98,7 @@ export default function Experience() {
                         <FiCalendar className="w-3.5 h-3.5 text-cyan-400" />
                         {exp.period}
                       </span>
-                      
+
                       <h3 className="text-xl font-bold text-white tracking-wide group-hover:text-cyan-400 transition-colors">
                         {exp.role}
                       </h3>

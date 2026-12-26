@@ -145,7 +145,7 @@ export default function Hero() {
                 <p className="text-purple-400">const <span className="text-cyan-400">developer</span> = &#123;</p>
                 <p className="pl-4">name: <span className="text-emerald-400">"Ankit Mewada"</span>,</p>
                 <p className="pl-4">role: <span className="text-emerald-400">"Full Stack"</span>,</p>
-                <p className="pl-4">experience: <span className="text-yellow-500">"2+ Years"</span>,</p>
+                <p className="pl-4">experience: <span className="text-yellow-500">"3+ Years"</span>,</p>
                 <p className="pl-4">tech: [<span className="text-cyan-300">"MERN", "React Native", "AWS"</span>]</p>
                 <p className="text-purple-400">&#125;;</p>
               </div>

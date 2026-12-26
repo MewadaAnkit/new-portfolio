@@ -166,7 +166,7 @@ export default function Contact() {
             {/* Socials bar */}
             <div className="flex gap-4">
               <a
-                href="https://linkedin.com"
+                href="https://www.linkedin.com/in/ankit-mewada47"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="p-4 bg-slate-900 hover:bg-slate-800 text-slate-400 hover:text-cyan-400 border border-slate-850 hover:border-cyan-500/30 rounded-xl transition-all"
@@ -175,7 +175,7 @@ export default function Contact() {
                 <FiLinkedin className="w-6 h-6" />
               </a>
               <a
-                href="https://github.com"
+                href="https://github.com/MewadaAnkit"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="p-4 bg-slate-900 hover:bg-slate-800 text-slate-400 hover:text-purple-400 border border-slate-850 hover:border-purple-500/30 rounded-xl transition-all"
